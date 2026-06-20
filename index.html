@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEB AI HANIF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-main: #ffffff;
+  --bg-alt: #f8fafc;
+  --primary: #03254c;
+  --primary-light: #1e3a8a;
+  --accent: #b45309;
+  --accent-light: #fef3c7;
+  --text-main: #334155;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --white: #ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.65;
+}
+
+h1, h2, h3, .section-title, .hero-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── NAVIGATION ── */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+  padding: 18px 0;
+  transition: all 0.3s ease;
+}
+#nav.stuck {
+  padding: 12px 0;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+}
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-hex {
+  background: var(--primary);
+  color: var(--white);
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+.nav-id {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.nav-id strong {
+  display: block;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+}
+.nav-menu a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 30px;
+  transition: all 0.2s ease;
+}
+.nav-menu a:hover {
+  background: var(--bg-alt);
+  color: var(--primary);
+}
+.nav-cta-btn {
+  text-decoration: none;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 30px;
+  transition: all 0.2s ease;
+}
+.nav-cta-btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+/* ── HERO SECTION ── */
+#hero {
+  padding: 180px 0 100px;
+  background: radial-gradient(circle at 85% 15%, rgba(3, 37, 76, 0.03) 0%, transparent 45%),
+              radial-gradient(circle at 15% 85%, rgba(180, 83, 9, 0.02) 0%, transparent 40%);
+  text-align: center;
+}
+.hero-header-badge {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-size: clamp(38px, 5.5vw, 68px);
+  line-height: 1.12;
+  margin-bottom: 24px;
+  letter-spacing: -0.5px;
+}
+.hero-title span {
+  color: var(--accent);
+  font-style: italic;
+}
+.hero-sub {
+  max-width: 740px;
+  margin: 0 auto 40px;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 56px;
+}
+.btn-primary {
+  text-decoration: none;
+  background: var(--primary);
+  color: var(--white);
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.btn-primary:hover {
+  background: var(--primary-light);
+}
+.btn-secondary {
+  text-decoration: none;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  background: var(--bg-alt);
+}
+.hero-tags-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 72px;
+}
+.hero-pill-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 6px 16px;
+  border-radius: 30px;
+}
+.hero-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 56px;
+}
+.hero-stat-card {
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.stat-num span {
+  color: var(--accent);
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+/* ── SHARED STRUCTURE ── */
+section {
+  padding: 110px 0;
+}
+.section-meta {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-size: clamp(30px, 4vw, 44px);
+  margin-bottom: 56px;
+  letter-spacing: -0.5px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── TENTANG SECTION ── */
+#tentang {
+  background-color: var(--bg-alt);
+}
+.about-flex {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 56px;
+  align-items: start;
+}
+.about-subtitle {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: var(--primary);
+}
+.about-text {
+  color: var(--text-main);
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tag-pill {
+  font-size: 12px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-weight: 500;
+}
+.about-metrics-box {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px -10px rgba(0,0,0,0.03);
+  border: 1px solid var(--border);
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+.m-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.m-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.m-value sub {
+  font-size: 14px;
+  vertical-align: baseline;
+}
+.metrics-footer-text {
+  font-size: 13px;
+  color: var(--text-muted);
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+}
+
+/* ── KOMPETENSI SECTION ── */
+.section-header-split {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  margin-bottom: 56px;
+  align-items: end;
+}
+.section-intro {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin: 0;
+}
+.competence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.comp-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 36px;
+  border-radius: 14px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.comp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px -10px rgba(3, 37, 76, 0.06);
+  border-color: var(--primary);
+}
+.comp-icon-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.comp-emoji {
+  font-size: 26px;
+}
+.comp-badge {
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 30px;
+  letter-spacing: 0.5px;
+}
+.badge-core { background: #eff6ff; color: #1e40af; }
+.badge-applied { background: #fef2f2; color: #991b1b; }
+.badge-theory { background: #fffbeb; color: #b45309; }
+.comp-title {
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+.comp-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── KURIKULUM SECTION ── */
+#kurikulum {
+  background-color: var(--bg-alt);
+}
+.section-subtitle-text {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-top: -40px;
+  margin-bottom: 56px;
+  max-width: 640px;
+}
+.curr-tabs-wrapper {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+.curr-tabs-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+.curr-tabs-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+.curr-tabs-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+.curr-tab-btn {
+  background: none;
+  border: none;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  transition: all 0.2s;
+  border-radius: 8px 8px 0 0;
+}
+.curr-tab-btn span {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.curr-tab-btn:hover {
+  color: var(--primary);
+  background: rgba(0,0,0,0.01);
+}
+.curr-tab-btn.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+.curr-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -13px; left: 0; right: 0;
+  height: 2px;
+  background: var(--primary);
+}
+.curr-panel {
+  display: none;
+}
+.curr-panel.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+.curr-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 25px rgba(0,0,0,0.01);
+  border: 1px solid var(--border);
+}
+.curr-table th, .curr-table td {
+  padding: 18px 24px;
+  text-align: left;
+}
+.curr-table th {
+  background: #f1f5f9;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.curr-table tr {
+  border-bottom: 1px solid var(--border);
+}
+.curr-table tr:last-child {
+  border-bottom: none;
+}
+.c-code {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+.c-name {
+  font-size: 14px;
+  color: var(--text-main);
+  font-weight: 500;
+}
+.c-sks {
+  font-size: 14px;
+}
+.badge-type {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.badge-type.wajib { background: #f1f5f9; color: #334155; }
+.badge-type.praktik { background: #ecfdf5; color: #065f46; }
+.badge-type.pilihan { background: #fffbeb; color: #92400e; }
+
+/* ── FASILITAS SECTION ── */
+.facility-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.fac-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.005);
+  transition: all 0.3s ease;
+}
+.fac-card:hover {
+  border-color: var(--border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+}
+.fac-icon-wrap {
+  font-size: 30px;
+  margin-bottom: 24px;
+}
+.fac-meta-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.fac-title {
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+.fac-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── DOSEN SECTION ── */
+#dosen {
+  background-color: var(--bg-alt);
+}
+.dosen-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.dosen-card {
+  display: flex;
+  gap: 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 14px;
+  align-items: center;
+}
+.dosen-avatar-circle {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center; justify-content: center;
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 16px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+}
+.dosen-name {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+.dosen-role {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+.dosen-spec {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── RISET SECTION ── */
+.riset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.research-row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border);
+}
+.research-row:last-child {
+  border-bottom: none;
+}
+.research-badge-wrap {
+  display: flex;
+  align-items: flex-start;
+}
+.r-badge {
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: 30px;
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+.b-int { background: #e0f2fe; color: #0369a1; }
+.b-nas { background: #f0fdf4; color: #166534; }
+.b-sinta { background: #fffbeb; color: #b45309; }
+.research-title {
+  font-size: 19px;
+  margin: 0 0 10px 0;
+}
+.research-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 14px 0;
+}
+.research-meta-data {
+  font-size: 13px;
+  color: var(--text-main);
+  display: flex;
+  gap: 24px;
+}
+.r-author { font-weight: 600; color: var(--primary); }
+.r-year { color: var(--text-muted); }
+
+/* ── PROSPEK SECTION ── */
+#prospek {
+  background-color: var(--bg-alt);
+}
+.career-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.career-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 36px;
+  border-radius: 14px;
+}
+.career-icon {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+.career-title {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+.career-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── PENDAFTARAN / CTA ── */
+.cta-banner {
+  background: var(--primary);
+  color: var(--white);
+  padding: 72px;
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 56px;
+  align-items: center;
+}
+.cta-badge {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #93c5fd;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.cta-headline {
+  color: var(--white);
+  font-size: clamp(26px, 3.5vw, 40px);
+  margin-bottom: 20px;
+  line-height: 1.15;
+}
+.cta-desc {
+  color: #94a3b8;
+  font-size: 15px;
+  margin-bottom: 40px;
+}
+.cta-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.timeline-step {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.t-number {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600;
+}
+.timeline-step p {
+  margin: 0;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+.cta-right-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.btn-cta-main {
+  text-decoration: none;
+  background: var(--white);
+  color: var(--primary);
+  text-align: center;
+  padding: 16px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.btn-cta-main:hover {
+  background: #f1f5f9;
+  transform: translateY(-1px);
+}
+.btn-cta-sub {
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--white);
+  text-align: center;
+  padding: 16px;
+  border-radius: 30px;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.btn-cta-sub:hover {
+  background: rgba(255,255,255,0.04);
+}
+
+/* ── FOOTER ── */
+#footer {
+  background-color: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  padding: 80px 0 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 56px;
+  margin-bottom: 56px;
+}
+.footer-logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+.footer-brand-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+.footer-socials {
+  display: flex;
+  gap: 16px;
+}
+.soc-icon {
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+.soc-icon:hover { opacity: 1; }
+.footer-links-col h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+.footer-links-col ul {
+  list-style: none;
+  padding: 0; margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.footer-links-col ul a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  transition: color 0.2s;
+}
+.footer-links-col ul a:hover {
+  color: var(--primary);
+}
+.footer-contact-list li {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.footer-region {
+  font-weight: 500;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE RESPONSIVENESS ── */
+@media (max-width: 1024px) {
+  .about-flex, .section-header-split, .dosen-grid, .cta-banner {
+    grid-template-columns: 1fr;
+  }
+  .competence-grid, .facility-grid, .career-grid, .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cta-banner { padding: 48px; }
+}
+@media (max-width: 768px) {
+  .nav-menu { display: none; }
+  #hero { padding: 140px 0 70px; }
+  .hero-stats-row { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 640px) {
+  .competence-grid, .facility-grid, .career-grid, .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .research-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container">
+    <div class="nav-wrapper">
+      <div class="nav-logo-wrap">
+        <div class="nav-hex">TME</div>
+        <div class="nav-id">
+          <strong>Metalurgi Ekstraksi</strong> Fakultas Vokasi · UNHAS
+        </div>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#kompetensi">Kompetensi</a></li>
+        <li><a href="#kurikulum">Kurikulum</a></li>
+        <li><a href="#fasilitas">Fasilitas</a></li>
+        <li><a href="#dosen">Dosen</a></li>
+        <li><a href="#riset">Riset</a></li>
+        <li><a href="#prospek">Prospek</a></li>
+      </ul>
+      <a href="#pendaftaran" class="nav-cta-btn">Pendaftaran</a>
+    </div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="container">
+    <div class="hero-header-badge">Fakultas Vokasi &bull; Universitas Hasanuddin</div>
+    <h1 class="hero-title">Mencetak Pionir Industri <br><span>Metalurgi Masa Depan</span></h1>
+    <p class="hero-sub">Program Vokasi Sarjana Terapan (D-IV) pertama di Indonesia Timur yang berfokus pada penguasaan teknologi ekstraksi, pemurnian, dan pengolahan logam secara berkelanjutan.</p>
+    
+    <div class="hero-actions">
+      <a href="#pendaftaran" class="btn-primary">Daftar Sekarang</a>
+      <a href="#tentang" class="btn-secondary">Pelajari Selengkapnya</a>
+    </div>
+    
+    <div class="hero-tags-row">
+      <span class="hero-pill-tag">NIKEL</span>
+      <span class="hero-pill-tag">PIROMETALURGI</span>
+      <span class="hero-pill-tag">HIDROMETALURGI</span>
+      <span class="hero-pill-tag">SMELTER TECHNOLOGY</span>
+    </div>
+
+    <div class="hero-stats-row">
+      <div class="hero-stat-card">
+        <div class="stat-num">99<span>%</span></div>
+        <div class="stat-label">Serapan Kerja Lulusan</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">Mitra Industri Strategis</div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Semester Studi Intensif</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="container">
+    <div class="section-meta">Tentang Program</div>
+    <h2 class="section-title">Membentuk Ahli Metalurgi Kelas Dunia</h2>
+    
+    <div class="about-flex reveal">
+      <div class="about-story">
+        <h3 class="about-subtitle">Visi & Latar Belakang</h3>
+        <p class="about-text">
+          Program Studi D-IV Teknologi Metalurgi Ekstraksi Fakultas Vokasi Universitas Hasanuddin hadir sebagai jawaban atas kebutuhan SDM industri metalurgi nasional yang terus berkembang pesat, khususnya di kawasan <strong>Indonesia Timur</strong>.<br><br>
+          Berlokasi di Makassar — gerbang kawasan industri nikel terbesar Indonesia — mahasiswa mendapatkan akses langsung ke ekosistem industri metalurgi terkemuka. Kurikulum dirancang <strong>bersama industri</strong> untuk memadukan teori mendalam dengan praktik intensif.
+        </p>
+        <div class="about-tags">
+          <span class="tag-pill">Berbasis Industri</span>
+          <span class="tag-pill">Lab Lengkap</span>
+          <span class="tag-pill">Mitra Perusahaan</span>
+          <span class="tag-pill">Akreditasi A</span>
+          <span class="tag-pill">Kelas Internasional</span>
+        </div>
+      </div>
+      
+      <div class="about-metrics-box">
+        <h3 class="about-subtitle">Informasi Data</h3>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="m-label">Berdiri</span>
+            <span class="m-value">2019</span>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">Mahasiswa Aktif</span>
+            <span class="m-value">150<sub>+</sub></span>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">Akreditasi</span>
+            <span class="m-value" style="color:var(--accent)">A</span>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">Serapan Kerja</span>
+            <span class="m-value">99<sub>%</sub></span>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">Mitra Industri</span>
+            <span class="m-value">50<sub>+</sub></span>
+          </div>
+          <div class="metric-card">
+            <span class="m-label">Total SKS</span>
+            <span class="m-value">144</span>
+          </div>
+        </div>
+        <p class="metrics-footer-text">
+          Program vokasi jenjang Sarjana Terapan (D-IV) yang berfokus pada penguasaan proses ekstraksi dan pemurnian logam dari bijih mineral, dengan 8 semester studi intensif berbasis praktik.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kompetensi">
+  <div class="container">
+    <div class="section-header-split reveal">
+      <div>
+        <div class="section-meta">Bidang Keahlian</div>
+        <h2 class="section-title">Kompetensi Utama</h2>
+      </div>
+      <p class="section-intro">6 pilar keahlian yang membekali lulusan dengan kemampuan komprehensif, sehingga siap terjun dan berkembang di industri metalurgi pada skala nasional hingga internasional.</p>
+    </div>
+    
+    <div class="competence-grid reveal">
+      <div class="comp-card">
+        <div class="comp-icon-header">
+          <span class="comp-emoji">🔥</span>
+          <span class="comp-badge badge-core">Core</span>
+        </div>
+        <h3 class="comp-title">Pirometalurgi</h3>
+        <p class="comp-desc">Proses ekstraksi logam menggunakan energi termal tinggi temperatur tinggi seperti peleburan, pemanggangan, riset reduksi nikel laterit, feronikel, dan teknologi blast furnace/RKEF.</p>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon-header">
+          <span class="comp-emoji">💧</span>
+          <span class="comp-badge badge-core">Core</span>
+        </div>
+        <h3 class="comp-title">Hidrometalurgi</h3>
+        <p class="comp-desc">Teknologi pemurnian logam berbasis larutan berair, meliputi pelindian (leaching), ekstraksi pelarut (solvent extraction), presipitasi, penanganan bijih nikel kadar rendah (HPAL), dan pemurnian emas/tembaga.</p>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon-header">
+          <span class="comp-emoji">⚡</span>
+          <span class="comp-badge badge-core">Core</span>
+        </div>
+        <h3 class="comp-title">Elektrometalurgi</h3>
+        <p class="comp-desc">Penerapan prinsip elektrokimia untuk ekstraksi dan pemurnian logam melalui unit electrowinning (EW) dan electrorefining (ER), serta aplikasi pelapisan logam (electroplating).</p>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon-header">
+          <span class="comp-emoji">⛰️</span>
+          <span class="comp-badge badge-applied">Applied</span>
+        </div>
+        <h3 class="comp-title">Pengolahan Mineral</h3>
+        <p class="comp-desc">Penguasaan proses preparasi mineral—meliputi kominusi, klasifikasi, flotasi, dan konsentrasi—untuk mengoptimalkan kualitas bijih sebelum tahap ekstraksi logam.</p>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon-header">
+          <span class="comp-emoji">🛡️</span>
+          <span class="comp-badge badge-applied">Applied</span>
+        </div>
+        <h3 class="comp-title">Korosi dan Proteksi Material</h3>
+        <p class="comp-desc">Pemahaman perilaku korosi material, analisis diagram Pourbaix, penerapan proteksi katodik–anodik, serta penggunaan coating untuk menjaga ketahanan material pada sistem metalurgi dan infrastruktur industri.</p>
+      </div>
+      <div class="comp-card">
+        <div class="comp-icon-header">
+          <span class="comp-emoji">📊</span>
+          <span class="comp-badge badge-theory">Theory</span>
+        </div>
+        <h3 class="comp-title">Termodinamika Metalurgi</h3>
+        <p class="comp-desc">Penggunaan konsep energi Gibbs, diagram Ellingham, persamaan Nernst, serta kesetimbangan fasa untuk memahami, memprediksi, dan meningkatkan kinerja reaksi dalam proses metalurgi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kurikulum">
+  <div class="container">
+    <div class="section-meta">Rencana Studi</div>
+    <h2 class="section-title">Kurikulum</h2>
+    <p class="section-subtitle-text">Program 8 semester yang disusun bersama industri, memastikan kurikulum selalu selaras dengan kebutuhan dan tuntutan dunia kerja.</p>
+    
+    <div class="curriculum-container reveal">
+      <div class="curr-tabs-wrapper">
+        <div class="curr-tabs-scroll">
+          <button class="curr-tab-btn active" onclick="showSem(1,this)">Semester 1 <span>20 SKS</span></button>
+          <button class="curr-tab-btn" onclick="showSem(2,this)">Semester 2 <span>20 SKS</span></button>
+          <button class="curr-tab-btn" onclick="showSem(3,this)">Semester 3 <span>20 SKS</span></button>
+          <button class="curr-tab-btn" onclick="showSem(4,this)">Semester 4 <span>19 SKS</span></button>
+          <button class="curr-tab-btn" onclick="showSem(5,this)">Semester 5 <span>19 SKS</span></button>
+          <button class="curr-tab-btn" onclick="showSem(6,this)">Semester 6 <span>18 SKS</span></button>
+          <button class="curr-tab-btn" onclick="showSem(7,this)">Semester 7 <span>14 SKS</span></button>
+          <button class="curr-tab-btn" onclick="showSem(8,this)">Semester 8 <span>14 SKS</span></button>
+        </div>
+      </div>
+      
+      <div class="curr-panels-content">
+        <div class="curr-panel active" data-s="1">
+          <div class="table-responsive">
+            <table class="curr-table">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Mata Kuliah</th>
+                  <th>SKS</th>
+                  <th>Tipe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="c-code">UNH001</td><td class="c-name">Pendidikan Agama</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">UNH002</td><td class="c-name">Pancasila & Kewarganegaraan</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">UNH003</td><td class="c-name">Bahasa Indonesia</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME101</td><td class="c-name">Matematika Teknik I</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME102</td><td class="c-name">Fisika Dasar Terapan</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME103</td><td class="c-name">Kimia Dasar Terapan</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME104</td><td class="c-name">Pengantar Teknologi Metalurgi</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME105</td><td class="c-name">Praktikum Kimia & Fisika</td><td class="c-sks">1</td><td><span class="badge-type praktik">Praktik</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="curr-panel" data-s="2">
+          <div class="table-responsive">
+            <table class="curr-table">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Mata Kuliah</th>
+                  <th>SKS</th>
+                  <th>Tipe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="c-code">TME201</td><td class="c-name">Matematika Teknik II</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME202</td><td class="c-name">Kimia Analitik Mineral</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME203</td><td class="c-name">Pengantar Pengolahan Mineral</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME204</td><td class="c-name">Mekanika Fluida Terapan</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME205</td><td class="c-name">Kristalografi & Mineralogi</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME206</td><td class="c-name">Praktikum Kimia Analitik</td><td class="c-sks">1</td><td><span class="badge-type praktik">Praktik</span></td></tr>
+                <tr><td class="c-code">TME207</td><td class="c-name">Gambar Teknik & CAD</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME208</td><td class="c-name">Geologi Mineral</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="curr-panel" data-s="3">
+          <div class="table-responsive">
+            <table class="curr-table">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Mata Kuliah</th>
+                  <th>SKS</th>
+                  <th>Tipe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="c-code">TME301</td><td class="c-name">Termodinamika Metalurgi</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME302</td><td class="c-name">Pengolahan Mineral I (Kominusi)</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME303</td><td class="c-name">Pirometalurgi I</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME304</td><td class="c-name">Perpindahan Panas & Massa</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME305</td><td class="c-name">Kimia Fisika Lanjut</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME306</td><td class="c-name">Praktikum Pengolahan Mineral</td><td class="c-sks">2</td><td><span class="badge-type praktik">Praktik</span></td></tr>
+                <tr><td class="c-code">TME307</td><td class="c-name">K3 & Lingkungan Industri</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="curr-panel" data-s="4">
+          <div class="table-responsive">
+            <table class="curr-table">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Mata Kuliah</th>
+                  <th>SKS</th>
+                  <th>Tipe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="c-code">TME401</td><td class="c-name">Hidrometalurgi I (Leaching)</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME402</td><td class="c-name">Pirometalurgi II (Peleburan)</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME403</td><td class="c-name">Pengolahan Mineral II (Flotasi)</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME404</td><td class="c-name">Elektrokimia Terapan</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME405</td><td class="c-name">Karakterisasi Material I</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME406</td><td class="c-name">Praktikum Pirometalurgi</td><td class="c-sks">2</td><td><span class="badge-type praktik">Praktik</span></td></tr>
+                <tr><td class="c-code">TME407</td><td class="c-name">Metalurgi Fisik Dasar</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="curr-panel" data-s="5">
+          <div class="table-responsive">
+            <table class="curr-table">
+              <thead><tr><th>Kode</th><th>Mata Kuliah</th><th>SKS</th><th>Tipe</th></tr></thead>
+              <tbody>
+                <tr><td class="c-code">TME501</td><td class="c-name">Hidrometalurgi II (SX-EW)</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME502</td><td class="c-name">Elektrometalurgi Terapan</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME503</td><td class="c-name">Pengolahan Bijih Nikel Laterit</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME504</td><td class="c-name">Pemodelan & Simulasi Proses</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME505</td><td class="c-name">Praktikum Hidrometalurgi</td><td class="c-sks">2</td><td><span class="badge-type praktik">Praktik</span></td></tr>
+                <tr><td class="c-code">TME506</td><td class="c-name">Refraktori & Tanur Industri</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME507</td><td class="c-name">Metodologi Penelitian Terapan</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME508</td><td class="c-name">Karakterisasi Material II</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="curr-panel" data-s="6">
+          <div class="table-responsive">
+            <table class="curr-table">
+              <thead><tr><th>Kode</th><th>Mata Kuliah</th><th>SKS</th><th>Tipe</th></tr></thead>
+              <tbody>
+                <tr><td class="c-code">TME601</td><td class="c-name">Desain Pabrik Metalurgi</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME602</td><td class="c-name">Korosi & Proteksi Material</td><td class="c-sks">3</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME603</td><td class="c-name">Pengolahan Limbah & Sisa Industri</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME604</td><td class="c-name">Otomasi Pabrik Metalurgi</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME605</td><td class="c-name">Praktikum Elektrometalurgi & Korosi</td><td class="c-sks">2</td><td><span class="badge-type praktik">Praktik</span></td></tr>
+                <tr><td class="c-code">TME606</td><td class="c-name">Manajemen Industri & Teknoprenur</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME607</td><td class="c-name">Metalurgi Besi & Baja</td><td class="c-sks">2</td><td><span class="badge-type pilihan">Pilihan</span></td></tr>
+                <tr><td class="c-code">TME608</td><td class="c-name">Metalurgi Emas & Logam Berharga</td><td class="c-sks">2</td><td><span class="badge-type pilihan">Pilihan</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="curr-panel" data-s="7">
+          <div class="table-responsive">
+            <table class="curr-table">
+              <thead><tr><th>Kode</th><th>Mata Kuliah</th><th>SKS</th><th>Tipe</th></tr></thead>
+              <tbody>
+                <tr><td class="c-code">TME701</td><td class="c-name">Praktek Kerja Lapangan (PKL) / Magang Industri</td><td class="c-sks">8</td><td><span class="badge-type praktik">Praktik</span></td></tr>
+                <tr><td class="c-code">TME702</td><td class="c-name">Seminar Proposal Tugas Akhir</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME703</td><td class="c-name">Studi Kasus Industri Metalurgi</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME704</td><td class="c-name">Ekonomi Mineral & Evaluasi Proyek</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="curr-panel" data-s="8">
+          <div class="table-responsive">
+            <table class="curr-table">
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Mata Kuliah</th>
+                  <th>SKS</th>
+                  <th>Tipe</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="c-code">TME801</td><td class="c-name">Tugas Akhir / Skripsi Terapan</td><td class="c-sks">6</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME802</td><td class="c-name">Seminar Hasil Penelitian</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME803</td><td class="c-name">Sidang Ujian Komprehensif</td><td class="c-sks">2</td><td><span class="badge-type wajib">Wajib</span></td></tr>
+                <tr><td class="c-code">TME804</td><td class="c-name">Sertifikasi Kompetensi Profesi</td><td class="c-sks">2</td><td><span class="badge-type praktik">Praktik</span></td></tr>
+                <tr><td class="c-code">TME805</td><td class="c-name">Publikasi Ilmiah</td><td class="c-sks">2</td><td><span class="badge-type pilihan">Pilihan</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fasilitas">
+  <div class="container">
+    <div class="section-meta">Infrastruktur</div>
+    <h2 class="section-title">Fasilitas & Laboratorium</h2>
+    
+    <div class="facility-grid reveal">
+      <div class="fac-card">
+        <div class="fac-icon-wrap">🔥</div>
+        <div class="fac-meta-label">Fasilitas Utama</div>
+        <h3 class="fac-title">Lab Pirometalurgi & Peleburan</h3>
+        <p class="fac-desc">Didukung fasilitas modern seperti tungku busur listrik skala mini, muffle furnace, tube furnace dengan kontrol atmosfer, serta sistem analisis gas buang yang memungkinkan simulasi proses peleburan pada tingkat pilot plant industri.</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-icon-wrap">💧</div>
+        <div class="fac-meta-label">Wet Process</div>
+        <h3 class="fac-title">Lab Hidrometalurgi</h3>
+        <p class="fac-desc">Dilengkapi beragam peralatan hidrometalurgi seperti unit SX-EW, reaktor pelindian, tangki mixer-settler, kolom pertukaran ion, sistem filtrasi dan presipitasi, serta instrumen analisis larutan yang mendukung keseluruhan tahapan proses pada skala laboratorium.</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-icon-wrap">⚡</div>
+        <div class="fac-meta-label">Elektrokimia</div>
+        <h3 class="fac-title">Lab Elektrometalurgi & Korosi</h3>
+        <p class="fac-desc">Menyediakan peralatan pengujian korosi modern (potentiostat/galvanostat), cell electrowinning, salt spray chamber, hulu pelapisan elektrokimia, serta instrumen monitoring laju korosi untuk berbagai jenis material industri.</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-icon-wrap">⛰️</div>
+        <div class="fac-meta-label">Preparasi Bijih</div>
+        <h3 class="fac-title">Lab Pengolahan Mineral</h3>
+        <p class="fac-desc">Memiliki fasilitas jaw crusher, ball mill, sieve shaker, separator magnetik, dan sel flotasi tipe Denver yang lengkap untuk melatih mahasiswa dalam rantai preparasi dan peningkatan kadar bijih secara optimal.</p>
+      </div>
+      <div class="fac-card">
+        <div class="fac-icon-wrap">🔬</div>
+        <div class="fac-meta-label">Analisis Mikro</div>
+        <h3 class="fac-title">Lab Karakterisasi & Mikroskopi</h3>
+        <p class="fac-desc">Fasilitas preparasi sampel metalografi, mikroskop optik metalurgi dengan analisis digital, pengujian kekerasan (Vickers/Rockwell), serta akses terintegrasi ke pengujian XRD dan SEM untuk analisis fasa dan struktur mikro logam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dosen">
+  <div class="container">
+    <div class="section-header-split reveal">
+      <div>
+        <div class="section-meta">Tim Pengajar</div>
+        <h2 class="section-title">Dosen Teknologi Metalurgi Ekstraksi Ahli</h2>
+      </div>
+      <p class="section-intro">Diampu oleh para ahli metalurgi berpengalaman dari akademia dan industri nasional.</p>
+    </div>
+    
+    <div class="dosen-grid reveal">
+      <div class="dosen-card">
+        <div class="dosen-avatar-circle">HE</div>
+        <div class="dosen-info">
+          <h3 class="dosen-name">Humam Eddy Prabowo, S.T., M.T.</h3>
+          <div class="dosen-role">Koordinator Prodi</div>
+          <p class="dosen-spec">Pirometalurgi · Termodinamika Metalurgi · RKEF Technology</p>
+        </div>
+      </div>
+      <div class="dosen-card">
+        <div class="dosen-avatar-circle">II</div>
+        <div class="dosen-info">
+          <h3 class="dosen-name">Dr. Ida Ifdaliah Amin, S.Si., M.Si.</h3>
+          <div class="dosen-role">Dosen</div>
+          <p class="dosen-spec">Hidrometalurgi · Solvent Extraction · Mineral Processing</p>
+        </div>
+      </div>
+      <div class="dosen-card">
+        <div class="dosen-avatar-circle">IR</div>
+        <div class="dosen-info">
+          <h3 class="dosen-name">Irwansyah, S.Si., M.T.</h3>
+          <div class="dosen-role">Dosen</div>
+          <p class="dosen-spec">Elektrometalurgi · Korosi · Elektrokimia Terapan</p>
+        </div>
+      </div>
+      <div class="dosen-card">
+        <div class="dosen-avatar-circle">RR</div>
+        <div class="dosen-info">
+          <h3 class="dosen-name">Dr. Rahmaniar Rahman, S.T., M.T.</h3>
+          <div class="dosen-role">Dosen</div>
+          <p class="dosen-spec">Pirometalurgi · Karakterisasi Material · XRD/SEM</p>
+        </div>
+      </div>
+      <div class="dosen-card">
+        <div class="dosen-avatar-circle">HR</div>
+        <div class="dosen-info">
+          <h3 class="dosen-name">Halilintar Rangga Swara, S.T., M.T.</h3>
+          <div class="dosen-role">Dosen</div>
+          <p class="dosen-spec">Mineral Processing · Flotasi · Konsentrasi Bijih</p>
+        </div>
+      </div>
+      <div class="dosen-card">
+        <div class="dosen-avatar-circle">WN</div>
+        <div class="dosen-info">
+          <h3 class="dosen-name">Dr. Sc. Wildan Nur Hamzah</h3>
+          <div class="dosen-role">Dosen</div>
+          <p class="dosen-spec">Geologi · Pengelolaan Mineral · Termodinamika</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="riset">
+  <div class="container">
+    <div class="section-meta">Jejak Inovasi</div>
+    <h2 class="section-title">Riset & Jurnal Ilmiah</h2>
+    
+    <div class="riset-list reveal">
+      <div class="research-row">
+        <div class="research-badge-wrap">
+          <span class="r-badge b-int">Internasional</span>
+        </div>
+        <div class="research-main">
+          <h3 class="research-title">Optimasi Reduksi Saprolit</h3>
+          <p class="research-desc">Jurnal ini membahas optimasi reduksi bijih nikel kadar tinggi (saprolit) menggunakan reduktan lokal. Fokus utamanya adalah meningkatkan efisiensi pembentukan feronikel dengan mengendalikan temperatur dan komposisi fluks pada skala laboratorium.</p>
+          <div class="research-meta-data">
+            <span class="r-author">Humam Eddy Prabowo, M.T.</span>
+            <span class="r-year">2024 – 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="research-row">
+        <div class="research-badge-wrap">
+          <span class="r-badge b-nas">Nasional</span>
+        </div>
+        <div class="research-main">
+          <h3 class="research-title">Ekstraksi Nikel Limonit via HPAL</h3>
+          <p class="research-desc">Penelitian ini mengkaji proses pelindian nikel dari bijih kadar rendah (limonit) dengan metode High Pressure Acid Leaching (HPAL). Hasil riset memberikan data kinetika pelindian dan persen ekstraksi optimal untuk mendukung hilirisasi nikel.</p>
+          <div class="research-meta-data">
+            <span class="r-author">Dr. Ida Ifdaliah Amin</span>
+            <span class="r-year">2023 – 2025</span>
+          </div>
+        </div>
+      </div>
+      <div class="research-row">
+        <div class="research-badge-wrap">
+          <span class="r-badge b-int">Internasional</span>
+        </div>
+        <div class="research-main">
+          <h3 class="research-title">Reduksi Gas Metana pada RKEF</h3>
+          <p class="research-desc">Jurnal ini meneliti penggunaan gas metana sebagai reduktan dalam simulasi proses RKEF skala laboratorium. Hasilnya menunjukkan bahwa metana efektif mereduksi oksida Ni dan Fe pada suhu lebih rendah serta menghasilkan ferronikel dengan kualitas mendekati industri.</p>
+          <div class="research-meta-data">
+            <span class="r-author">Adibah Khairunnisa, M.T.</span>
+            <span class="r-year">2024 – 2025</span>
+          </div>
+        </div>
+      </div>
+      <div class="research-row">
+        <div class="research-badge-wrap">
+          <span class="r-badge b-sinta">Sinta</span>
+        </div>
+        <div class="research-main">
+          <h3 class="research-title">Geologi Laterit & Pengayaan Nikel</h3>
+          <p class="research-desc">Berbeda dari proses metalurgi, jurnal ini membahas proses lateritisasi dan pengayaan nikel secara geologi. Dijelaskan bahwa nikel terkonsentrasi melalui pelapukan batuan ultramafik dan terakumulasi pada lapisan tertentu, yang sangat menentukan kualitas bijih sebelum diolah.</p>
+          <div class="research-meta-data">
+            <span class="r-author">Marchella Tandiayuk, M.Sc.</span>
+            <span class="r-year">2023 – 2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prospek">
+  <div class="container">
+    <div class="section-meta">Karier & Masa Depan</div>
+    <h2 class="section-title">Prospek Kerja Terbaik</h2>
+    
+    <div class="career-grid reveal">
+      <div class="career-card">
+        <div class="career-icon">⚙️</div>
+        <h3 class="career-title">Process Engineer</h3>
+        <p class="career-desc">📍Penempatan: PT smelter & pengolahan mineral seperti PT Vale Indonesia, PT Indonesia Morowali Industrial Park (IMIP), dan PT Virtue Dragon Nickel Industry.</p>
+      </div>
+      <div class="career-card">
+        <div class="career-icon">🧪</div>
+        <h3 class="career-title">Metallurgist</h3>
+        <p class="career-desc">📍 Penempatan: perusahaan tambang & kilang pemurnian logam global seperti PT Freeport Indonesia, PT Aneka Tambang (Antam), dan Amman Mineral.</p>
+      </div>
+      <div class="career-card">
+        <div class="career-icon">📊</div>
+        <h3 class="career-title">Quality Control & Assurance</h3>
+        <p class="career-desc">📍 Penempatan: laboratorium uji material, badan inspeksi teknik, dan industri manufaktur logam nasional maupun multinasional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pendaftaran">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div class="cta-left-content">
+        <div class="cta-badge">Penerimaan Mahasiswa Baru</div>
+        <h2 class="cta-headline">Mulai Karier Profesional Anda Bersama TME UNHAS</h2>
+        <p class="cta-desc">Bergabunglah dengan program studi masa depan yang menempatkan Anda langsung di jantung industri strategis nasional. Kuota terbatas untuk setiap gelombang.</p>
+        
+        <div class="cta-timeline">
+          <div class="timeline-step">
+            <span class="t-number">1</span>
+            <p>Registrasi Online melalui portal resmi PMB UNHAS.</p>
+          </div>
+          <div class="timeline-step">
+            <span class="t-number">2</span>
+            <p>Mengikuti Seleksi Jalur Vokasi / Prestasi Mandiri.</p>
+          </div>
+          <div class="timeline-step">
+            <span class="t-number">3</span>
+            <p>Verifikasi Berkas & Wawancara Kompetensi.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="cta-right-actions">
+        <a href="https://regpmb.unhas.ac.id" target="_blank" class="btn-cta-main">Daftar Sekarang</a>
+        <a href="#" class="btn-cta-sub">Unduh Brosur (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-logo">TME</div>
+        <p class="footer-brand-desc">Program Studi D-IV &bull; Fakultas Vokasi &bull; Universitas Hasanuddin. Mencetak tenaga ahli metalurgi profesional untuk industri nasional dan global.</p>
+        <div class="footer-socials">
+          <span class="soc-icon" title="Instagram">📸</span>
+          <span class="soc-icon" title="LinkedIn">💼</span>
+          <span class="soc-icon" title="YouTube">▶️</span>
+          <span class="soc-icon" title="Email">✉️</span>
+        </div>
+      </div>
+      
+      <div class="footer-links-col">
+        <h4>Program</h4>
+        <ul>
+          <li><a href="#tentang">Tentang Prodi</a></li>
+          <li><a href="#tentang">Visi & Misi</a></li>
+          <li><a href="#tentang">Akreditasi</a></li>
+          <li><a href="#kurikulum">Kurikulum</a></li>
+          <li><a href="#">Beasiswa</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Fasilitas</h4>
+        <ul>
+          <li><a href="#fasilitas">Laboratorium</a></li>
+          <li><a href="#">Perpustakaan</a></li>
+          <li><a href="#riset">Pusat Riset</a></li>
+          <li><a href="#">Mitra Industri</a></li>
+          <li><a href="#">Alumni Network</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>Hubungi Kami</h4>
+        <ul class="footer-contact-list">
+          <li style="margin-bottom:10px;">📍 Kampus Tamalanrea KM.10, Makassar, Sulawesi Selatan, Indonesia</li>
+          <li>✉️ sekretariat@tme.unhas.ac.id</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Teknologi Metalurgi Ekstraksi UNHAS. All rights reserved. Designed for Excellence.</p>
+      <div class="footer-region">Departemen Metalurgi Indonesia 🇮🇩</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Sticky Navigation */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('stuck', window.scrollY > 60);
+});
+
+/* Curriculum Tabs */
+function showSem(n, el) {
+  document.querySelectorAll('.curr-tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.curr-panel').forEach(panel => panel.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelector(`.curr-panel[data-s="${n}"]`).classList.add('active');
+}
+
+/* Animations Scroll Reveal */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('on');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
